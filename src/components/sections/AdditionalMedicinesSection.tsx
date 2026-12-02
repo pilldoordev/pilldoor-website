@@ -495,6 +495,7 @@ export function AdditionalMedicinesSection() {
                       <input
                         type="text"
                         required
+                        autoComplete="name"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="e.g. Rahul Nair"
@@ -508,6 +509,7 @@ export function AdditionalMedicinesSection() {
                       <input
                         type="tel"
                         required
+                        autoComplete="tel"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
                         placeholder="+91 98765 43210"
@@ -522,6 +524,7 @@ export function AdditionalMedicinesSection() {
                     </label>
                     <input
                       type="email"
+                      autoComplete="email"
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="you@example.com"
@@ -651,10 +654,10 @@ export function AdditionalMedicinesSection() {
                       <CreditCard className="h-4 w-4 shrink-0 text-[#0D4E3A]" />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-[#0F172A]">
-                          Pay Online (Optional Gateway)
+                          Pay Online (UPI, Cards &amp; Netbanking)
                         </p>
                         <p className="text-[11px] text-[#64748B]">
-                          UPI, Cards &amp; Netbanking via Razorpay
+                          Instant UPI QR / Apps via Razorpay
                         </p>
                       </div>
                     </button>
