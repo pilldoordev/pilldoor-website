@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import {
+  calculateItemsTotal,
+  createDirectRazorpayOrder,
+  getDirectRazorpayCredentials,
+} from "@/lib/razorpayDirect";
+import {
   buildPharmaBackendHeaders,
   getPharmaBackendBaseUrl,
   resolveCatalogItems,
@@ -27,6 +32,38 @@ export async function POST(request: Request) {
     const { items: resolvedItems, error: itemError } = resolveCatalogItems(body.items);
     if (itemError) {
       return NextResponse.json({ error: itemError }, { status: 400 });
+    }
+
+    // Direct Razorpay integration when RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET are set on website
+    const directCreds = getDirectRazorpayCredentials();
+    if (directCreds) {
+      const { totalAmount, amountPaise } = calculateItemsTotal(resolvedItems);
+      if (amountPaise <= 0) {
+        return NextResponse.json({ error: "Order total must be greater than zero." }, { status: 400 });
+      }
+
+      const receipt = `WEB-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const rzpOrder = await createDirectRazorpayOrder({
+        creds: directCreds,
+        amountPaise,
+        receipt,
+        notes: {
+          source: "pilldoor-website",
+          customer_name: customerName.slice(0, 60),
+          customer_phone: customerPhone.slice(0, 30),
+        },
+      });
+
+      return NextResponse.json(
+        {
+          razorpay_order_id: rzpOrder.id,
+          key_id: directCreds.keyId,
+          amount_paise: rzpOrder.amount,
+          currency: rzpOrder.currency,
+          total_amount: totalAmount,
+        },
+        { status: 200 }
+      );
     }
 
     const backendUrl = getPharmaBackendBaseUrl();

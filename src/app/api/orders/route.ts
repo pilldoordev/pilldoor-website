@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import {
+  calculateItemsTotal,
+  getDirectRazorpayCredentials,
+  verifyDirectRazorpaySignature,
+} from "@/lib/razorpayDirect";
+import {
   buildPharmaBackendHeaders,
   getPharmaBackendBaseUrl,
   resolveCatalogItems,
@@ -70,6 +75,87 @@ export async function POST(request: Request) {
     const { items: resolvedItems, error: itemError } = resolveCatalogItems(body.items);
     if (itemError) {
       return NextResponse.json({ error: itemError }, { status: 400 });
+    }
+
+    const directCreds = getDirectRazorpayCredentials();
+    if (paymentMethod === "online" && directCreds) {
+      const rzpOrderId = (body.razorpay_order_id ?? "").trim();
+      const rzpPaymentId = (body.razorpay_payment_id ?? "").trim();
+      const rzpSignature = (body.razorpay_signature ?? "").trim();
+
+      if (!rzpOrderId || !rzpPaymentId || !rzpSignature) {
+        return NextResponse.json(
+          { error: "Online payment requires razorpay_order_id, razorpay_payment_id, and razorpay_signature." },
+          { status: 400 }
+        );
+      }
+
+      const isValid = verifyDirectRazorpaySignature({
+        orderId: rzpOrderId,
+        paymentId: rzpPaymentId,
+        signature: rzpSignature,
+        keySecret: directCreds.keySecret,
+      });
+
+      if (!isValid) {
+        return NextResponse.json(
+          { error: "Invalid Razorpay payment signature. Payment could not be verified." },
+          { status: 400 }
+        );
+      }
+
+      // If PharmaOps backend is also configured, try syncing the verified order; never fail a captured payment if sync is unavailable.
+      const backendUrl = getPharmaBackendBaseUrl();
+      const websiteApiKey = (process.env.WEBSITE_ORDER_API_KEY ?? "").trim();
+      if (backendUrl && websiteApiKey) {
+        try {
+          const syncRes = await fetch(`${backendUrl}/api/v1/orders/website`, {
+            method: "POST",
+            headers: buildPharmaBackendHeaders(),
+            body: JSON.stringify({
+              customer_name: customerName,
+              customer_phone: customerPhone,
+              customer_email: customerEmail || undefined,
+              delivery_address: {
+                address_line1: addressLine1,
+                address_line2: addressLine2 || undefined,
+                city,
+                state,
+                postal_code: postalCode,
+              },
+              items: resolvedItems,
+              payment_method: paymentMethod,
+              notes: (body.notes ?? "").trim() || undefined,
+              idempotency_key: (body.idempotency_key ?? "").trim() || undefined,
+              razorpay_order_id: rzpOrderId,
+              razorpay_payment_id: rzpPaymentId,
+              razorpay_signature: rzpSignature,
+            }),
+            signal: AbortSignal.timeout(8000),
+          });
+          if (syncRes.ok) {
+            const syncData = await syncRes.json().catch(() => null);
+            if (syncData) return NextResponse.json(syncData, { status: 201 });
+          }
+        } catch (syncErr) {
+          console.warn("PharmaOps sync skipped after direct Razorpay capture:", syncErr);
+        }
+      }
+
+      const { totalAmount } = calculateItemsTotal(resolvedItems);
+      return NextResponse.json(
+        {
+          order_id: rzpPaymentId,
+          order_number: `PD-${rzpPaymentId.slice(-8).toUpperCase()}`,
+          status: "confirmed",
+          order_origin: "website",
+          total_amount: totalAmount,
+          payment_method: "online",
+          payment_status: "completed",
+          created_at: new Date().toISOString(),
+        },
+        { status: 201 }
+      );
     }
 
     const backendUrl = getPharmaBackendBaseUrl();

@@ -94,7 +94,6 @@ export function Footer() {
           <p className="flex items-center gap-1.5">
             <span>Built with care for families</span>
             <Heart className="h-3 w-3 text-[#10B981] fill-[#10B981]" />
-            <span>across India</span>
           </p>
         </div>
       </div>
