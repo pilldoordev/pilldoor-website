@@ -71,13 +71,13 @@ export function PharmacyDemoForm() {
         setStatus("error");
         setFeedbackMessage(
           data.error ||
-            "Unable to submit demo request at this moment. Please email partner@pilldoor.com directly."
+            "Unable to submit demo request at this moment. Please email support@pilldoor.in directly."
         );
       }
     } catch {
       setStatus("error");
       setFeedbackMessage(
-        "A network error occurred. Please check your internet connection or email partner@pilldoor.com directly."
+        "A network error occurred. Please check your internet connection or email support@pilldoor.in directly."
       );
     } finally {
       setIsSubmitting(false);

@@ -149,7 +149,7 @@ export function AppSummaryCard({ pageContext = "terms" }: AppSummaryCardProps) {
             <div className="space-y-0.5">
               <span className="font-bold">Entity:</span> {BRAND.legalName} •{" "}
               <span className="font-bold">Website:</span> {SITE_URL.replace(/^https?:\/\//, "")} •{" "}
-              <span className="font-bold">Support:</span> support@pilldoor.com
+              <span className="font-bold">Support:</span> support@pilldoor.in
             </div>
             <div className="text-[11px] text-[#157356]">
               Governed by the Information Technology Act &amp; Indian Drug Regulations

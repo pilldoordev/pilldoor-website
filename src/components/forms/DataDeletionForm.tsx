@@ -103,13 +103,13 @@ export function DataDeletionForm() {
         setFeedbackMessage(
           data.message ||
             data.error?.message ||
-            "Unable to submit data deletion request at this moment. Please email privacy@pilldoor.com directly."
+            "Unable to submit data deletion request at this moment. Please email support@pilldoor.in directly."
         );
       }
     } catch {
       setStatus("error");
       setFeedbackMessage(
-        "A connection error occurred. Please check your network or email privacy@pilldoor.com directly."
+        "A connection error occurred. Please check your network or email support@pilldoor.in directly."
       );
     } finally {
       setIsSubmitting(false);

@@ -218,7 +218,7 @@ export default function DataDeletionPage() {
                       <span>Email Privacy Desk</span>
                     </div>
                     <p className="text-[11px] text-[#64748B] leading-relaxed">
-                      Email <a href="mailto:privacy@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">privacy@pilldoor.com</a> with your registered phone number.
+                      Email <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a> with your registered phone number.
                     </p>
                   </div>
                 </div>
@@ -251,7 +251,7 @@ export default function DataDeletionPage() {
                       Can I cancel my deletion request?
                     </h4>
                     <p className="text-xs text-[#64748B] leading-relaxed">
-                      Yes. If you submitted this request by mistake, contact <a href="mailto:support@pilldoor.com" className="text-[#0D4E3A] underline font-semibold">support@pilldoor.com</a> within 3 business days from your registered mobile phone number.
+                      Yes. If you submitted this request by mistake, contact <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] underline font-semibold">support@pilldoor.in</a> within 3 business days from your registered mobile phone number.
                     </p>
                   </div>
 

@@ -129,7 +129,7 @@ export default function PrivacyPolicyPage() {
                   Pilldoor Data Protection Office
                 </p>
                 <p className="text-xs text-[#64748B]">
-                  Email: <a href="mailto:privacy@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">privacy@pilldoor.com</a>
+                  Email: <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a>
                 </p>
                 <p className="text-[11px] text-[#94A3B8]">
                   Acknowledged within 24 hours under DPDP Act.
@@ -375,8 +375,8 @@ export default function PrivacyPolicyPage() {
                 <div className="rounded-2xl bg-[#F8FAFC] p-4 sm:p-5 border border-[#E2E8F0] text-xs sm:text-sm text-[#0F172A] space-y-1">
                   <p><strong>Designation:</strong> Data Protection &amp; Grievance Officer</p>
                   <p><strong>Organization:</strong> Pilldoor Healthcare Network</p>
-                  <p><strong>Privacy Email:</strong> <a href="mailto:privacy@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">privacy@pilldoor.com</a></p>
-                  <p><strong>General Support:</strong> <a href="mailto:support@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.com</a></p>
+                  <p><strong>Privacy Email:</strong> <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a></p>
+                  <p><strong>General Support:</strong> <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a></p>
                   <p><strong>Location:</strong> Bengaluru, Karnataka, India</p>
                   <p className="text-xs text-[#64748B] pt-1">
                     Privacy inquiries and grievance complaints are formally acknowledged within 24 hours and resolved within 30 days.

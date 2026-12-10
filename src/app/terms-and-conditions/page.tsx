@@ -130,10 +130,10 @@ export default function TermsPage() {
                   Pilldoor Customer Legal Cell
                 </p>
                 <p className="text-xs text-[#64748B]">
-                  Support: <a href="mailto:support@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.com</a>
+                  Support: <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a>
                 </p>
                 <p className="text-xs text-[#64748B]">
-                  Legal: <a href="mailto:privacy@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">privacy@pilldoor.com</a>
+                  Legal: <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a>
                 </p>
                 <p className="text-[11px] text-[#94A3B8]">
                   Operational Hours: Mon–Sat, 8:00 AM – 10:00 PM IST
@@ -310,7 +310,7 @@ export default function TermsPage() {
                 </ul>
 
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  <strong>Reporting Window:</strong> Eligible return requests must be reported within <strong>24 hours</strong> of delivery through the in-app support desk or by emailing <code>support@pilldoor.com</code> with clear photographs of the package and batch numbers. Verified refunds are credited to the original payment source within 5–7 business days.
+                  <strong>Reporting Window:</strong> Eligible return requests must be reported within <strong>24 hours</strong> of delivery through the in-app support desk or by emailing <code>support@pilldoor.in</code> with clear photographs of the package and batch numbers. Verified refunds are credited to the original payment source within 5–7 business days.
                 </p>
               </section>
 
@@ -392,8 +392,8 @@ export default function TermsPage() {
 
                 <div className="rounded-2xl bg-[#F8FAFC] p-4 sm:p-5 border border-[#E2E8F0] text-xs sm:text-sm text-[#0F172A] space-y-1">
                   <p><strong>Entity:</strong> Pilldoor Healthcare</p>
-                  <p><strong>Support Email:</strong> <a href="mailto:support@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.com</a></p>
-                  <p><strong>Legal &amp; Privacy Desk:</strong> <a href="mailto:privacy@pilldoor.com" className="text-[#0D4E3A] font-semibold underline">privacy@pilldoor.com</a></p>
+                  <p><strong>Support Email:</strong> <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a></p>
+                  <p><strong>Legal &amp; Privacy Desk:</strong> <a href="mailto:support@pilldoor.in" className="text-[#0D4E3A] font-semibold underline">support@pilldoor.in</a></p>
                   <p><strong>Headquarters:</strong> Bengaluru, Karnataka, India</p>
                 </div>
               </section>

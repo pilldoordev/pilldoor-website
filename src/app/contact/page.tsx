@@ -73,10 +73,10 @@ export default function ContactPage() {
                         Prescription clarifications, order updates, and delivery verification help.
                       </p>
                       <a
-                        href="mailto:support@pilldoor.com"
+                        href="mailto:support@pilldoor.in"
                         className="text-xs font-semibold text-[#0D4E3A] hover:underline"
                       >
-                        support@pilldoor.com
+                        support@pilldoor.in
                       </a>
                     </div>
                   </div>
@@ -94,10 +94,10 @@ export default function ContactPage() {
                         Licensed community pharmacy partner onboarding and queries.
                       </p>
                       <a
-                        href="mailto:partner@pilldoor.com"
+                        href="mailto:support@pilldoor.in"
                         className="text-xs font-semibold text-[#0D4E3A] hover:underline"
                       >
-                        partner@pilldoor.com
+                        support@pilldoor.in
                       </a>
                     </div>
                   </div>

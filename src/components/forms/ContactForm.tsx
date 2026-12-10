@@ -92,13 +92,13 @@ export function ContactForm() {
         setStatus("error");
         setFeedbackMessage(
           data.error ||
-            "Unable to submit message at this moment. Please email support@pilldoor.com directly."
+            "Unable to submit message at this moment. Please email support@pilldoor.in directly."
         );
       }
     } catch {
       setStatus("error");
       setFeedbackMessage(
-        "A connection error occurred. Please check your network or reach us at support@pilldoor.com."
+        "A connection error occurred. Please check your network or reach us at support@pilldoor.in."
       );
     } finally {
       setIsSubmitting(false);
